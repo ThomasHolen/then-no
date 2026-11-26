@@ -3,24 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Then AS</title>
 <meta name="description" content="Then AS har i et tiår hjulpet selskaper med å bli bedre på teknologi, og eier og utvikler egne selskaper.">
 <style>
   :root {
-    --bg: #faf9f6;
-    --text: #1c1b19;
-    --muted: #6b6860;
-    --line: #e3e0d8;
-    --accent: #1f4d3a;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161614;
-      --text: #f1efe9;
-      --muted: #a09c92;
-      --line: #2e2d29;
-      --accent: #8fc7ad;
-    }
+    --bg: #ffffff;
+    --text: #10182b;
+    --muted: #5c6577;
+    --line: #e6e9f0;
+    --soft: #f5f7fb;
+    --accent: #2f5bff;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -28,110 +21,165 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.125rem;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  main, footer {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 0 1.5rem;
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+  .top { padding: 1.75rem 0; }
+  .mark {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
-  header {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 5rem 1.5rem 0;
-  }
-  .name {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 2.5rem;
-  }
+  .mark i { font-style: normal; color: var(--accent); }
+  .hero { padding: 5rem 0 6rem; }
   h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
-    line-height: 1.15;
-    font-weight: 400;
-    margin: 0 0 1.5rem;
+    font-size: clamp(2.25rem, 6.5vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    margin: 0 0 1.75rem;
+    max-width: 18ch;
     text-wrap: balance;
   }
-  .lead { color: var(--muted); margin: 0; max-width: 34rem; }
-  section { padding-top: 5rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 1.25rem; color: var(--muted); margin: 0; max-width: 36rem; }
   h2 {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 1rem;
+    margin: 0 0 1.5rem;
   }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.25rem 1.5rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--bg);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
   }
-  li span:first-child { font-size: 1.25rem; }
-  li span:last-child {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 0.9375rem;
-    color: var(--muted);
+  a.card:hover {
+    border-color: #cfd6e6;
+    box-shadow: 0 12px 30px -18px rgba(16, 24, 43, 0.35);
+    transform: translateY(-2px);
   }
-  a { color: var(--accent); text-underline-offset: 0.2em; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 9rem;
+    padding: 2rem;
+    background: var(--soft);
+  }
+  .logo img { max-width: 100%; max-height: 3rem; width: auto; height: auto; }
+  .logo .word {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .meta { padding: 1.25rem 1.5rem 1.5rem; }
+  .meta strong { display: block; font-size: 1.0625rem; font-weight: 600; }
+  .meta span { font-size: 0.9375rem; color: var(--muted); }
+  a.card .meta span { color: var(--accent); }
+  .contact { padding: 6rem 0 0; }
   address {
     font-style: normal;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 1rem;
-    line-height: 1.8;
+    font-size: 1.0625rem;
+    line-height: 1.9;
   }
+  address a { color: var(--accent); text-decoration: none; }
+  address a:hover { text-decoration: underline; }
   footer {
-    padding-top: 5rem;
-    padding-bottom: 3rem;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin-top: 6rem;
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--line);
     font-size: 0.875rem;
     color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    a.card:hover { transform: none; }
   }
 </style>
 </head>
 <body>
-<header>
-  <p class="name">Then AS</p>
-  <h1>Vi har hjulpet selskaper med å bli bedre på teknologi i et tiår.</h1>
-  <p class="lead">Then AS er et norsk selskap som tilbyr konsulenttjenester innenfor IT, og som eier og utvikler egne selskaper.</p>
-</header>
-<main>
-  <section aria-labelledby="selskaper">
-    <h2 id="selskaper">Selskaper vi eier</h2>
-    <ul>
-      <li><span>Til Himmels AS</span><span></span></li>
-      <li><span>Yne AS</span><span></span></li>
-      <li><span>KomNorge AS</span><span></span></li>
-      <li><span>Aspa Norge AS</span><span></span></li>
-      <li><span>Odvana</span><span><a href="https://odvana.com">odvana.com</a></span></li>
-    </ul>
-  </section>
-  <section aria-labelledby="kontakt">
-    <h2 id="kontakt">Kontakt</h2>
-    <address>
-      Then AS<br>
-      Vekterveien 59<br>
-      0681 Oslo<br>
-      Telefon <a href="tel:+4797094565">970 94 565</a><br>
-      Org.nr. 920 831 109
-    </address>
-  </section>
-</main>
-<footer>
-  <p>© Then AS</p>
-</footer>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Then<i>.</i></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Et tiår med å gjøre selskaper <em>bedre på teknologi.</em></h1>
+      <p class="lead">Then AS tilbyr konsulenttjenester innenfor IT, og eier og utvikler egne selskaper.</p>
+    </section>
+
+    <section aria-labelledby="selskaper">
+      <h2 id="selskaper">Selskapene våre</h2>
+      <ul class="grid">
+        <li>
+          <a class="card" href="https://www.yne.no">
+            <div class="logo"><img src="logos/yne.svg" alt="Yne"></div>
+            <div class="meta"><strong>Yne AS</strong><span>yne.no</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://www.vanjoy.no">
+            <div class="logo"><img src="logos/vanjoy.svg" alt="Vanjoy"></div>
+            <div class="meta"><strong>Aspa Norge AS</strong><span>vanjoy.no</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://odvana.com">
+            <div class="logo"><img src="logos/odvana.svg" alt="Odvana"></div>
+            <div class="meta"><strong>Odvana</strong><span>odvana.com</span></div>
+          </a>
+        </li>
+        <li>
+          <div class="card">
+            <div class="logo"><span class="word">Til Himmels</span></div>
+            <div class="meta"><strong>Til Himmels AS</strong></div>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <div class="logo"><span class="word">KomNorge</span></div>
+            <div class="meta"><strong>KomNorge AS</strong></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="contact" aria-labelledby="kontakt">
+      <h2 id="kontakt">Kontakt</h2>
+      <address>
+        Then AS<br>
+        Vekterveien 59, 0681 Oslo<br>
+        <a href="tel:+4797094565">970 94 565</a><br>
+        Org.nr. 920 831 109
+      </address>
+    </section>
+  </main>
+
+  <footer>© Then AS</footer>
+</div>
 </body>
 </html>
