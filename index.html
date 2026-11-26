@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Then AS</title>
+<meta name="description" content="Then AS har i et tiår hjulpet selskaper med å bli bedre på teknologi, og eier og utvikler egne selskaper.">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --text: #1c1b19;
+    --muted: #6b6860;
+    --line: #e3e0d8;
+    --accent: #1f4d3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614;
+      --text: #f1efe9;
+      --muted: #a09c92;
+      --line: #2e2d29;
+      --accent: #8fc7ad;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  main, footer {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  header {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 0;
+  }
+  .name {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 2.5rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.15;
+    font-weight: 400;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+  }
+  .lead { color: var(--muted); margin: 0; max-width: 34rem; }
+  section { padding-top: 5rem; }
+  h2 {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  li span:first-child { font-size: 1.25rem; }
+  li span:last-child {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  address {
+    font-style: normal;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  footer {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="name">Then AS</p>
+  <h1>Vi har hjulpet selskaper med å bli bedre på teknologi i et tiår.</h1>
+  <p class="lead">Then AS er et norsk selskap som tilbyr konsulenttjenester innenfor IT, og som eier og utvikler egne selskaper.</p>
+</header>
+<main>
+  <section aria-labelledby="selskaper">
+    <h2 id="selskaper">Selskaper vi eier</h2>
+    <ul>
+      <li><span>Til Himmels AS</span><span></span></li>
+      <li><span>Yne AS</span><span></span></li>
+      <li><span>KomNorge AS</span><span></span></li>
+      <li><span>Aspa Norge AS</span><span></span></li>
+      <li><span>Odvana</span><span><a href="https://odvana.com">odvana.com</a></span></li>
+    </ul>
+  </section>
+  <section aria-labelledby="kontakt">
+    <h2 id="kontakt">Kontakt</h2>
+    <address>
+      Then AS<br>
+      Vekterveien 59<br>
+      0681 Oslo<br>
+      Telefon <a href="tel:+4797094565">970 94 565</a><br>
+      Org.nr. 920 831 109
+    </address>
+  </section>
+</main>
+<footer>
+  <p>© Then AS</p>
+</footer>
+</body>
+</html>
