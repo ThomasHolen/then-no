@@ -8,18 +8,21 @@
 <meta name="description" content="Then AS har i et tiår hjulpet selskaper med å bli bedre på teknologi, og eier og utvikler egne selskaper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #ffffff;
-    --text: #10182b;
-    --muted: #5c6577;
-    --line: #e6e9f0;
-    --soft: #f5f7fb;
+    --text: #0e1526;
+    --muted: #5a6478;
+    --line: #e7eaf1;
+    --soft: #f4f6fb;
     --accent: #2f5bff;
+    --accent-2: #7a5cff;
+    --ink: #0b1020;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
@@ -28,78 +31,224 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
-  .top { padding: 1.75rem 0; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.25rem; }
+
+  /* Top */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+  }
   .mark {
-    font-size: 1.125rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
   }
   .mark i { font-style: normal; color: var(--accent); }
-  .hero { padding: 5rem 0 6rem; }
-  h1 {
-    font-size: clamp(2.25rem, 6.5vw, 4.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    font-weight: 700;
+  .top nav { display: flex; gap: 1.75rem; }
+  .top nav a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .top nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { position: relative; padding: 5.5rem 0 5rem; }
+  .glow {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+  }
+  .glow.a {
+    width: 34rem; height: 34rem;
+    right: -12rem; top: -10rem;
+    background: radial-gradient(circle, rgba(47, 91, 255, 0.22), rgba(47, 91, 255, 0) 70%);
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .glow.b {
+    width: 26rem; height: 26rem;
+    right: 8rem; top: 9rem;
+    background: radial-gradient(circle, rgba(122, 92, 255, 0.18), rgba(122, 92, 255, 0) 70%);
+    animation: drift 20s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-3rem, 2rem); } }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
     margin: 0 0 1.75rem;
-    max-width: 18ch;
+  }
+  .eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--accent); }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    margin: 0 0 2rem;
+    max-width: 14ch;
     text-wrap: balance;
   }
-  h1 em { font-style: normal; color: var(--accent); }
-  .lead { font-size: 1.25rem; color: var(--muted); margin: 0; max-width: 36rem; }
-  h2 {
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lead { font-size: 1.3125rem; line-height: 1.5; color: var(--muted); margin: 0 0 2.5rem; max-width: 34rem; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .cta span { transition: transform 0.2s; }
+  .cta:hover span { transform: translateY(2px); }
+
+  /* Facts */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .fact { padding: 2.25rem 1.5rem 2.25rem 0; }
+  .fact + .fact { padding-left: 2rem; border-left: 1px solid var(--line); }
+  .fact b {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .fact span { color: var(--muted); font-size: 0.9375rem; }
+
+  /* Sections */
+  section.block { padding: 6.5rem 0 0; }
+  .kicker {
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 1.5rem;
+    color: var(--accent);
+    margin: 0 0 0.75rem;
   }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(1.875rem, 4.5vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin: 0 0 2.5rem;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+  }
+  .panel {
+    padding: 2.25rem;
+    border-radius: 1.25rem;
+    background: var(--soft);
+  }
+  .panel.dark {
+    background: var(--ink);
+    color: #fff;
+    background-image: radial-gradient(circle at 100% 0%, rgba(47, 91, 255, 0.55), rgba(47, 91, 255, 0) 55%);
+  }
+  .panel .num {
+    font-family: var(--display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 2.5rem;
+  }
+  .panel.dark .num { color: #9db3ff; }
+  .panel h3 {
+    font-family: var(--display);
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+  }
+  .panel p { margin: 0; color: var(--muted); }
+  .panel.dark p { color: #b9c0d4; }
+
+  /* Portfolio */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
     gap: 1rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
     border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     background: var(--bg);
     color: inherit;
     text-decoration: none;
     overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
   }
   a.card:hover {
-    border-color: #cfd6e6;
-    box-shadow: 0 12px 30px -18px rgba(16, 24, 43, 0.35);
-    transform: translateY(-2px);
+    border-color: transparent;
+    box-shadow: 0 0 0 1.5px var(--accent), 0 24px 40px -28px rgba(47, 91, 255, 0.55);
+    transform: translateY(-4px);
   }
-  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 9rem;
+    height: 9.5rem;
     padding: 2rem;
     background: var(--soft);
+    transition: background 0.25s;
   }
+  a.card:hover .logo { background: #eef2ff; }
   .logo img { max-width: 8.5rem; max-height: 2.75rem; width: auto; height: auto; }
+  .logo img.dark { filter: brightness(0); max-width: 11rem; max-height: 3.25rem; }
   .logo .word {
-    font-size: 1.5rem;
+    font-family: var(--display);
+    font-size: 1.625rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
+    letter-spacing: -0.025em;
   }
   .logo .odvana {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-family: var(--display);
     font-size: 2.25rem;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -115,28 +264,126 @@
     color: #136368;
   }
   .logo .qald img { width: 1.875rem; height: 1.875rem; }
-  .logo img.dark { filter: brightness(0); max-width: 11rem; max-height: 3.25rem; }
-  .meta { padding: 1.25rem 1.5rem 1.5rem; }
-  .meta strong { display: block; font-size: 1.0625rem; font-weight: 600; }
-  .meta span { font-size: 0.9375rem; color: var(--muted); }
-  a.card .meta span { color: var(--accent); }
-  .contact { padding: 6rem 0 0; }
-  address {
-    font-style: normal;
-    font-size: 1.0625rem;
-    line-height: 1.9;
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem 1.25rem;
   }
-  address a { color: var(--accent); text-decoration: none; }
-  address a:hover { text-decoration: underline; }
-  footer {
-    margin-top: 6rem;
-    padding: 2rem 0 3rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.875rem;
+  .meta strong { display: block; font-size: 1rem; font-weight: 600; }
+  .meta span { font-size: 0.875rem; color: var(--muted); }
+  .arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem; height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--line);
     color: var(--muted);
+    font-size: 1rem;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+  }
+  a.card:hover .arrow { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(-45deg); }
+
+  /* Footer */
+  footer {
+    margin-top: 7.5rem;
+    background: var(--ink);
+    color: #fff;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(47, 91, 255, 0.45), rgba(47, 91, 255, 0) 45%),
+      radial-gradient(circle at 95% 100%, rgba(122, 92, 255, 0.35), rgba(122, 92, 255, 0) 45%);
+  }
+  .foot { padding: 5.5rem 0 2.5rem; }
+  .foot-head {
+    font-family: var(--display);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    margin: 0 0 1.5rem;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .foot-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .foot-call:hover { background: #dfe6ff; transform: translateY(-1px); }
+  .foot-cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .foot-cols h4 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8f99b3;
+    margin: 0 0 1rem;
+  }
+  .foot-cols address, .foot-cols ul {
+    font-style: normal;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: #d6dbea;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .foot-cols a { color: #d6dbea; text-decoration: none; }
+  .foot-cols a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
+  .foot-mark {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+  }
+  .foot-mark i { font-style: normal; color: #7f9bff; }
+  .foot-about { font-size: 0.9375rem; color: #a9b1c8; max-width: 22rem; margin: 0; }
+  .foot-end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 3.5rem;
+    font-size: 0.8125rem;
+    color: #8f99b3;
+  }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 44rem) {
+    .top nav { display: none; }
+    .hero { padding: 3.5rem 0 3.5rem; }
+    .facts { grid-template-columns: 1fr; }
+    .fact, .fact + .fact { padding: 1.5rem 0; border-left: 0; }
+    .fact + .fact { border-top: 1px solid var(--line); }
+    section.block { padding-top: 4.5rem; }
+    .foot-cols { grid-template-columns: 1fr; gap: 2rem; margin-top: 3.5rem; }
+    footer { margin-top: 5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card { transition: none; }
+    html { scroll-behavior: auto; }
+    .glow { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .card, .arrow, .cta, .foot-call { transition: none; }
     a.card:hover { transform: none; }
   }
 </style>
@@ -144,75 +391,153 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="mark">Then<i>.</i></div>
+    <a class="mark" href="/" aria-label="Then AS">Then<i>.</i></a>
+    <nav aria-label="Hovedmeny">
+      <a href="#hva">Hva vi gjør</a>
+      <a href="#portefolje">Portefølje</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
   </header>
 
   <main>
     <section class="hero">
+      <div class="glow a" aria-hidden="true"></div>
+      <div class="glow b" aria-hidden="true"></div>
+      <p class="eyebrow">Then AS · Oslo</p>
       <h1>Et tiår med å gjøre selskaper <em>bedre på teknologi.</em></h1>
-      <p class="lead">Then AS tilbyr konsulenttjenester innenfor IT, og eier og utvikler egne selskaper.</p>
+      <p class="lead">Vi hjelper selskaper med teknologi, og vi eier og bygger våre egne.</p>
+      <a class="cta" href="#portefolje">Se porteføljen <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section aria-labelledby="selskaper">
-      <h2 id="selskaper">Selskaper i vår portefølje</h2>
+    <div class="facts reveal">
+      <div class="fact"><b>10 år</b><span>med teknologi for andre</span></div>
+      <div class="fact"><b>7</b><span>selskaper i porteføljen</span></div>
+      <div class="fact"><b>Oslo</b><span>der vi holder til</span></div>
+    </div>
+
+    <section class="block" id="hva">
+      <p class="kicker">Hva vi gjør</p>
+      <h2>To ting, og de henger sammen.</h2>
+      <div class="two">
+        <div class="panel reveal">
+          <div class="num">01</div>
+          <h3>Vi hjelper selskaper med teknologi</h3>
+          <p>Konsulenttjenester innenfor IT, for selskaper som vil bli bedre på det de bygger og bruker.</p>
+        </div>
+        <div class="panel dark reveal">
+          <div class="num">02</div>
+          <h3>Vi eier og bygger selskaper</h3>
+          <p>Vi investerer i, utvikler og drifter selskaper, og er med fra idé til drift.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="portefolje">
+      <p class="kicker">Portefølje</p>
+      <h2>Selskaper i vår portefølje</h2>
       <ul class="grid">
-        <li>
+        <li class="reveal">
           <a class="card" href="https://www.yne.no">
             <div class="logo"><img src="logos/yne.svg" alt="Yne"></div>
-            <div class="meta"><strong>Yne AS</strong><span>yne.no</span></div>
+            <div class="meta"><div><strong>Yne AS</strong><span>yne.no</span></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal">
           <a class="card" href="https://www.vanjoy.no">
             <div class="logo"><img src="logos/vanjoy.svg" alt="Vanjoy"></div>
-            <div class="meta"><strong>Aspa Norge AS</strong><span>vanjoy.no</span></div>
+            <div class="meta"><div><strong>Aspa Norge AS</strong><span>vanjoy.no</span></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal">
           <a class="card" href="https://odvana.com">
             <div class="logo"><span class="odvana">Odvana</span></div>
-            <div class="meta"><strong>Odvana</strong><span>odvana.com</span></div>
+            <div class="meta"><div><strong>Odvana</strong><span>odvana.com</span></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal">
           <a class="card" href="https://qald.no">
             <div class="logo"><span class="qald"><img src="logos/qald.png" alt="">QALD</span></div>
-            <div class="meta"><strong>Qald</strong><span>qald.no</span></div>
+            <div class="meta"><div><strong>Qald</strong><span>qald.no</span></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal">
           <a class="card" href="https://halodyne.no">
             <div class="logo"><img class="dark" src="logos/halodyne.png" alt="Halodyne"></div>
-            <div class="meta"><strong>Halodyne AS</strong><span>halodyne.no</span></div>
+            <div class="meta"><div><strong>Halodyne AS</strong><span>halodyne.no</span></div><span class="arrow" aria-hidden="true">→</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal">
           <div class="card">
             <div class="logo"><span class="word">Til Himmels</span></div>
-            <div class="meta"><strong>Til Himmels AS</strong></div>
+            <div class="meta"><div><strong>Til Himmels AS</strong></div></div>
           </div>
         </li>
-        <li>
+        <li class="reveal">
           <div class="card">
             <div class="logo"><span class="word">KomNorge</span></div>
-            <div class="meta"><strong>KomNorge AS</strong></div>
+            <div class="meta"><div><strong>KomNorge AS</strong></div></div>
           </div>
         </li>
       </ul>
     </section>
-
-    <section class="contact" aria-labelledby="kontakt">
-      <h2 id="kontakt">Kontakt</h2>
-      <address>
-        Then AS<br>
-        Vekterveien 59, 0681 Oslo<br>
-        <a href="tel:+4797094565">970 94 565</a><br>
-        Org.nr. 920 831 109
-      </address>
-    </section>
   </main>
-
-  <footer>© Then AS</footer>
 </div>
+
+<footer id="kontakt">
+  <div class="wrap foot">
+    <p class="foot-head">Skal vi bygge noe sammen?</p>
+    <a class="foot-call" href="tel:+4797094565">Ring 970 94 565</a>
+
+    <div class="foot-cols">
+      <div>
+        <div class="foot-mark">Then<i>.</i></div>
+        <p class="foot-about">Then AS har hjulpet selskaper med å bli bedre på teknologi i et tiår, og eier og utvikler egne selskaper.</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <address>
+          Then AS<br>
+          Vekterveien 59<br>
+          0681 Oslo<br>
+          <a href="tel:+4797094565">970 94 565</a>
+        </address>
+      </div>
+      <div>
+        <h4>Portefølje</h4>
+        <ul>
+          <li><a href="https://www.yne.no">Yne</a></li>
+          <li><a href="https://www.vanjoy.no">Vanjoy</a></li>
+          <li><a href="https://odvana.com">Odvana</a></li>
+          <li><a href="https://qald.no">Qald</a></li>
+          <li><a href="https://halodyne.no">Halodyne</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-end">
+      <span>© Then AS</span>
+      <span>Org.nr. 920 831 109</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      io.observe(el);
+    });
+  })();
+</script>
 </body>
 </html>
