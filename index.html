@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="light">
 <title>Then AS</title>
 <meta name="description" content="Then AS har i et tiår hjulpet selskaper med å bli bedre på teknologi, og eier og utvikler egne selskaper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #ffffff;
@@ -95,6 +98,24 @@
     letter-spacing: -0.02em;
     color: var(--text);
   }
+  .logo .odvana {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #243043;
+  }
+  .logo .qald {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #136368;
+  }
+  .logo .qald img { width: 1.875rem; height: 1.875rem; }
+  .logo img.dark { filter: brightness(0); max-width: 11rem; max-height: 3.25rem; }
   .meta { padding: 1.25rem 1.5rem 1.5rem; }
   .meta strong { display: block; font-size: 1.0625rem; font-weight: 600; }
   .meta span { font-size: 0.9375rem; color: var(--muted); }
@@ -133,7 +154,7 @@
     </section>
 
     <section aria-labelledby="selskaper">
-      <h2 id="selskaper">Selskapene våre</h2>
+      <h2 id="selskaper">Selskaper i vår portefølje</h2>
       <ul class="grid">
         <li>
           <a class="card" href="https://www.yne.no">
@@ -149,8 +170,20 @@
         </li>
         <li>
           <a class="card" href="https://odvana.com">
-            <div class="logo"><img src="logos/odvana.svg" alt="Odvana"></div>
+            <div class="logo"><span class="odvana">Odvana</span></div>
             <div class="meta"><strong>Odvana</strong><span>odvana.com</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://qald.no">
+            <div class="logo"><span class="qald"><img src="logos/qald.png" alt="">QALD</span></div>
+            <div class="meta"><strong>Qald</strong><span>qald.no</span></div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://halodyne.no">
+            <div class="logo"><img class="dark" src="logos/halodyne.png" alt="Halodyne"></div>
+            <div class="meta"><strong>Halodyne AS</strong><span>halodyne.no</span></div>
           </a>
         </li>
         <li>
